@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/cmp-admin-console/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-admin-console/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-client-cli/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-client-cli/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-client-sdk/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-client-sdk/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-cloud-server/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-cloud-server/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-crypto/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-crypto/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-datasource-agent/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-datasource-agent/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-index/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-index/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-protocol/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-protocol/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-service/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-shared-core/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-shared-core/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-similarity-core/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-similarity-core/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-state-engine/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-state-engine/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-tee/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cmp-tee/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
+  </component>
+</project>

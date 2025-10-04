@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh">
+<head>
+    <meta charset="utf-8"/>
+    <title>CMP 功能验收面板</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <style>
+        body { font-family: system-ui,Arial; margin: 20px; line-height: 1.5; }
+        h1 { margin: 0 0 8px 0; }
+        h2 { margin-top: 24px; }
+        .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+        input,button,textarea { font-size:14px; }
+        input[type=text]{ padding:6px 8px; min-width:280px; }
+        button{ padding:6px 10px; cursor:pointer; }
+        .card{ border:1px solid #ddd; border-radius:8px; padding:12px; margin:10px 0;}
+        #log{ white-space:pre-wrap; background:#0b1020; color:#cde2ff; padding:12px; border-radius:8px; height:360px; overflow:auto;}
+        .ok{ color:#0a7f0a; } .err{ color:#b80000; }
+    </style>
+</head>
+<body>
+<h1>CMP 功能验收面板</h1>
+
+<!-- 基础配置 -->
+<div class="card">
+    <div class="row">
+        <label>服务器地址：</label>
+        <input id="base" type="text" value="http://localhost:7070" style="min-width:360px">
+        <label>数据源 dsId：</label>
+        <input id="ds" type="text" value="DS1" style="min-width:120px">
+    </div>
+    <div style="color:#666;margin-top:6px">如果控制台端口不是 7070，把上面地址改一下再点按钮。更新静态页面后，请按 <b>Ctrl+F5</b> 强制刷新。</div>
+</div>
+
+<!-- CAP 能力票据（P0-4） -->
+<div class="card">
+    <div class="row">
+        <label>开发 CAP：</label>
+        <input id="cap" type="text" placeholder="先点击【申请开发CAP】会自动填入" style="min-width:520px">
+        <button onclick="devIssue()">申请开发CAP</button>
+        <span style="color:#666">（enforce=false 时可留空；true 时必须提供）</span>
+    </div>
+</div>
+
+<h2>① 进行中承诺（推进到 ST5）</h2>
+<div class="card">
+    <div class="row">
+        <button onclick="advanceTo5()">一步推进到 ST5（v=1..5）</button>
+        <button onclick="uploadIndex()">上传样例索引</button>
+        <button onclick="search345()">检索 v=3,4,5</button>
+        <button onclick="getSk(4)">取 SK4（应成功）</button>
+        <button onclick="getSk(5)">取 SK5（应 403）</button>
+    </div>
+</div>
+
+<h2>② 完结后截断在 ST5</h2>
+<div class="card">
+    <div class="row">
+        <button onclick="breakAt5()">写断点（登记 ST6，SK5=null）</button>
+        <button onclick="search6and5()">再检索 v=6 和 v=5</button>
+        <button onclick="getSk(5)">再取 SK5（应 403）</button>
+    </div>
+</div>
+
+<h2>日志</h2>
+<div id="log"></div>
+
+<script>
+    const j = (sel)=>document.querySelector(sel);
+    const log = (msg, ok=true) => {
+      const box = j('#log');
+      const ts = new Date().toLocaleTimeString();
+      box.innerHTML += (ok?'<span class="ok">✔</span> ':'<span class="err">✖</span> ')
+        + '['+ts+'] ' + msg + '\n';
+      box.scrollTop = box.scrollHeight;
+    };
+    const post = async (path, data) => {
+      const baseInput = j('#base');
+      if (!baseInput) { log('未找到 #base 输入框，请按 Ctrl+F5 强刷页面', false); throw new Error('missing #base'); }
+      const base = baseInput.value.replace(/\/$/,'');
+      const url = base + path;
+      const headers = {'Content-Type':'application/json'};
+      const capEl = j('#cap');
+      if (capEl && capEl.value.trim()) headers['Authorization'] = 'Bearer ' + capEl.value.trim();
+      const res = await fetch(url, { method:'POST', headers, body: JSON.stringify(data) });
+      const text = await res.text();
+      let json; try { json = JSON.parse(text); } catch(e) { json = text; }
+      return {status:res.status, json};
+    };
+
+    // ---- P0-4：申请开发 CAP（本地便捷接口） ----
+    async function devIssue(){
+      try{
+        const dsId = j('#ds').value;
+        const body = {
+          clientId: "C1",
+          ds: [dsId],
+          starts: { [dsId]: [0,4] },   // 起点集合：ST0 与 ST4
+          expSeconds: 3600,            // 1 小时
+          qps: 100
+        };
+        const r = await post('/api/v1/cap/dev-issue', body);
+        if (r.status===200 && r.json.cap){ j('#cap').value = r.json.cap; }
+        log(`dev-issue → HTTP ${r.status} 响应: ${JSON.stringify(r.json)}`, r.status===200);
+      }catch(e){ log('dev-issue 异常：'+e, false); }
+    }
+
+    // ---- P0-2 状态推进：单步 ----
+    async function advanceOnce(vNext, st, skPrev){
+      const dsId = j('#ds').value;
+      const body = { dsId, vNext, stNextB64: st, skPrevB64: skPrev };
+      const r = await post('/api/v1/state/advance', body);
+      log(`advance vNext=${vNext} → HTTP ${r.status}  响应: ${JSON.stringify(r.json)}`, r.status===200);
+      return r;
+    }
+
+    // ---- 快捷推进到 ST5（v=1..5）----
+    async function advanceTo5(){
+      try{
+        await advanceOnce(1,'ST1','K0');
+        await advanceOnce(2,'ST2','K1');
+        await advanceOnce(3,'ST3','K2');
+        await advanceOnce(4,'ST4','K3');
+        await advanceOnce(5,'ST5','K4'); // 此时 b=4, v*=5
+      }catch(e){ log('advanceTo5 异常：'+e, false); }
+    }
+
+    // ---- 上传样例索引 ----
+    async function uploadIndex(){
+      try{
+        const dsId = j('#ds').value;
+        const body = {
+          dsId,
+          postings: [
+            {dsId, trapdoorB64:'td@1', docId:'A', vStart:1, vEnd:5},
+            {dsId, trapdoorB64:'td@2', docId:'B', vStart:2, vEnd:5},
+            {dsId, trapdoorB64:'td@3', docId:'C', vStart:3, vEnd:6},
+            {dsId, trapdoorB64:'td@4', docId:'D', vStart:4, vEnd:6},
+            {dsId, trapdoorB64:'td@5', docId:'E', vStart:5, vEnd:6}
+          ],
+          tombstones: [
+            {dsId, docId:'C', version:4}
+          ]
+        };
+        const r = await post('/api/v1/index/upload', body);
+        log(`upload index → HTTP ${r.status}  响应: ${JSON.stringify(r.json)}`, r.status===200);
+      }catch(e){ log('uploadIndex 异常：'+e, false); }
+    }
+
+    // ---- 检索 v=3,4,5 ----
+    async function search345(){
+      try{
+        const dsId = j('#ds').value;
+        const body = {
+          dsId,
+          trapdoors: [
+            {trapdoorB64:'td@3', version:3},
+            {trapdoorB64:'td@4', version:4},
+            {trapdoorB64:'td@5', version:5}
+          ]
+        };
+        const r = await post('/api/v1/search/by-trapdoors', body);
+        log(`search v=3,4,5 → HTTP ${r.status}  结果: ${JSON.stringify(r.json)}`, r.status===200);
+      }catch(e){ log('search345 异常：'+e, false); }
+    }
+
+    // ---- 取某一跳的 SK ----
+    async function getSk(v){
+      try{
+        const dsId = j('#ds').value;
+        const r = await post('/api/v1/state/get-sk', { dsId, version:v });
+        log(`get-sk i=${v} → HTTP ${r.status}  响应: ${JSON.stringify(r.json)}`, r.status===200);
+      }catch(e){ log('getSk 异常：'+e, false); }
+    }
+
+    // ---- 在 5→6 写断点（SK5=null，登记 ST6）----
+    async function breakAt5(){
+      try{
+        const dsId = j('#ds').value;
+        const r = await post('/api/v1/state/advance', { dsId, vNext:6, stNextB64:'ST6', skPrevB64:null });
+        log(`break at 5 (write SK5=null, add ST6) → HTTP ${r.status}  响应: ${JSON.stringify(r.json)}`, r.status===200);
+      }catch(e){ log('breakAt5 异常：'+e, false); }
+    }
+
+    // ---- 再检索 v=6 和 v=5 ----
+    async function search6and5(){
+      try{
+        const dsId = j('#ds').value;
+        const body = {
+          dsId,
+          trapdoors: [
+            {trapdoorB64:'td@6', version:6},
+            {trapdoorB64:'td@5', version:5}
+          ]
+        };
+        const r = await post('/api/v1/search/by-trapdoors', body);
+        log(`search v=6 & v=5 → HTTP ${r.status}  结果: ${JSON.stringify(r.json)}`, r.status===200);
+      }catch(e){ log('search6and5 异常：'+e, false); }
+    }
+</script>
+</body>
+</html>

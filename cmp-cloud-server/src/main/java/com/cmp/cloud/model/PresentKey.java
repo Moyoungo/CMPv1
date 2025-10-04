@@ -1,0 +1,1 @@
+package com.cmp.cloud.model; public class PresentKey implements StateKey{ public final byte[] sk; public PresentKey(byte[] sk){ this.sk=sk; }}

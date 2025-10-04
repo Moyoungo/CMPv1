@@ -1,0 +1,10 @@
+com\cmp\state\StateEngineUtil.class
+com\cmp\state\ReliableStateRegistry.class
+com\cmp\state\FileStateRegistry.class
+com\cmp\state\ReliableStateRegistry$AdvanceResult.class
+com\cmp\state\StateEngine.class
+com\cmp\state\FileStateRegistry$1.class
+com\cmp\state\StateRegistry.class
+com\cmp\state\ReliableFileStateRegistry.class
+com\cmp\state\DefaultStateEngine.class
+com\cmp\state\ReliableStateRegistry$StateRow.class

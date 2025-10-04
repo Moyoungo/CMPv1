@@ -1,0 +1,1 @@
+package com.cmp.cloud.model; public interface StateKey{}

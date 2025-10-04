@@ -1,0 +1,9 @@
+com\cmp\client\ClientStateDriver$Result.class
+com\cmp\client\KdsUnwrapper.class
+com\cmp\client\ClientSdk.class
+com\cmp\client\KeyDeriverScprf.class
+com\cmp\client\ClientDocDecryptor.class
+com\cmp\client\GrantVerifier.class
+com\cmp\client\HttpSmokeTest.class
+com\cmp\client\HttpJson.class
+com\cmp\client\ClientStateDriver.class

@@ -1,0 +1,11 @@
+com\cmp\agent\CmpRegWriter.class
+com\cmp\agent\IndexUploadClient$Entry.class
+com\cmp\agent\StateLeaseStore$Lease.class
+com\cmp\agent\StateLeaseStore.class
+com\cmp\agent\CloudStatesWriter.class
+com\cmp\agent\CmpRegWriter$IO.class
+com\cmp\agent\IndexUploadClient.class
+com\cmp\agent\StatePublisherCli.class
+com\cmp\agent\DsBlobWriter.class
+com\cmp\agent\SegmentManager.class
+com\cmp\agent\DsAgentApp.class

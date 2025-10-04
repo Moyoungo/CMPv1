@@ -1,0 +1,14 @@
+com\cmp\protocol\dto\ScprfGrantResponse.class
+com\cmp\protocol\dto\CmpGrantRequest$Item.class
+com\cmp\protocol\dto\KeywordSearchResponse.class
+com\cmp\protocol\dto\CmpGrantResponse$Item.class
+com\cmp\protocol\dto\CmpGrantResponse.class
+com\cmp\protocol\dto\ErrorResponse.class
+com\cmp\protocol\dto\ScprfAggBundle.class
+com\cmp\protocol\dto\KeywordSearchRequest.class
+com\cmp\protocol\dto\ScprfAggBundle$Node.class
+com\cmp\protocol\util\JsonUtil.class
+com\cmp\protocol\dto\SearchResponse.class
+com\cmp\protocol\dto\ScprfGrantResponse$Item.class
+com\cmp\protocol\dto\SearchRequest.class
+com\cmp\protocol\dto\CmpGrantRequest.class

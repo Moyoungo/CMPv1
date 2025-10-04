@@ -1,0 +1,4 @@
+com\cmp\sim\OnlineStats.class
+com\cmp\sim\SimilarityEngine.class
+com\cmp\sim\SimilarityMetrics.class
+com\cmp\sim\SimilarityService.class

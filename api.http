@@ -1,0 +1,16 @@
+### 健康检查
+GET http://localhost:6060/health
+
+### 授权（只发起点；不是起点返回 null）
+POST http://localhost:6060/api/v1/cmp/grant
+Content-Type: application/json
+
+{
+  "clientId": "C1",
+  "requests": [
+    { "dsId": "DS1", "startVersion": 0 },
+    { "dsId": "DS1", "startVersion": 1 },
+    { "dsId": "DS1", "startVersion": 9 },
+    { "dsId": "DS1", "startVersion": 10 }
+  ]
+}

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="cmp-cloud-server" />
+        <module name="cmp-client-sdk" />
+        <module name="cmp-tee" />
+        <module name="cmp-datasource-agent" />
+        <module name="cmp-service" />
+        <module name="cmp-state-engine" />
+        <module name="cmp-admin-console" />
+        <module name="cmp-protocol" />
+        <module name="cmp-client-cli" />
+        <module name="cmp-crypto" />
+        <module name="cmp-index" />
+        <module name="cmp-similarity-core" />
+        <module name="cmp-shared-core" />
+      </profile>
+    </annotationProcessing>
+  </component>
+</project>

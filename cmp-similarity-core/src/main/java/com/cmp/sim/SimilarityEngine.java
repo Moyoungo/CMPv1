@@ -1,0 +1,2 @@
+package com.cmp.sim;
+public class SimilarityEngine { public double cosine(double[] a,double[] b){ double s=0,na=0,nb=0; for(int i=0;i<a.length&&i<b.length;i++){ s+=a[i]*b[i]; na+=a[i]*a[i]; nb+=b[i]*b[i]; } return s/(Math.sqrt(na)*Math.sqrt(nb)+1e-9); } }

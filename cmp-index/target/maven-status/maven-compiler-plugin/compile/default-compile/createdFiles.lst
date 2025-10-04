@@ -1,0 +1,12 @@
+com\cmp\index\BucketIndexStore.class
+com\cmp\index\FileBucketIndexStore.class
+com\cmp\index\BucketKeyDerivation.class
+com\cmp\index\TagPosting.class
+com\cmp\index\TrapdoorFactory.class
+com\cmp\index\FileIndexStore.class
+com\cmp\index\KeywordPosting.class
+com\cmp\index\EncryptedDocument.class
+com\cmp\index\IndexShard.class
+com\cmp\index\TombstoneStore.class
+com\cmp\index\BucketIndexStore$Entry.class
+com\cmp\index\IndexStore.class

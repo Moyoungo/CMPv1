@@ -1,0 +1,1 @@
+{"ts":"2025-09-29T08:32:03.058970700Z","grantId":"cf963a7f-fd67-497c-b480-d88e7cec2ef4","epochId":"20250929","expiresAt":1759739523057,"requests":[{"dsId":"DS1","startVersion":0,"hit":true},{"dsId":"DS1","startVersion":1,"hit":false},{"dsId":"DS1","startVersion":9,"hit":true},{"dsId":"DS1","startVersion":10,"hit":false}],"grantedDs":["DS1"],"coverNodes":["1110100011000011"]}

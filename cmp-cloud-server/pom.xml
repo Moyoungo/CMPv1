@@ -1,0 +1,100 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.cmp</groupId>
+    <artifactId>cmp-cloud-server</artifactId>
+    <version>0.1.0</version>
+
+    <properties>
+        <!-- 改为 Java 17，支持 record / Ed25519 等 -->
+        <java.version>17</java.version>
+        <spring.boot.version>2.7.18</spring.boot.version>
+    </properties>
+
+    <dependencies>
+        <!-- Spring Web & Validation（保留） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+            <version>${spring.boot.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+            <version>${spring.boot.version}</version>
+        </dependency>
+
+        <!-- 你原来就有的模块（保留） -->
+        <dependency>
+            <groupId>com.cmp</groupId>
+            <artifactId>cmp-index</artifactId>
+            <version>0.1.0</version>
+        </dependency>
+
+        <!-- 新增：StateRegistry 接口所在模块 -->
+        <dependency>
+            <groupId>com.cmp</groupId>
+            <artifactId>cmp-state-engine</artifactId>
+            <version>0.1.0</version>
+        </dependency>
+
+        <!-- 新增：DsId / PresentKey 等模型类型 -->
+        <dependency>
+            <groupId>com.cmp</groupId>
+            <artifactId>cmp-shared-core</artifactId>
+            <version>0.1.0</version>
+        </dependency>
+
+        <!-- 你原来就有的 Jackson（保留） -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.16.1</version>
+        </dependency>
+
+
+        <dependency>
+            <groupId>com.sparkjava</groupId>
+            <artifactId>spark-core</artifactId>
+            <version>2.9.4</version>
+        </dependency>
+
+        <!-- Jackson（读写 JSON） -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.17.2</version>
+        </dependency>
+
+        <!-- 日志接口（Spark 依赖它；如果父 POM 已经有，这段可重复也没事） -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>1.7.36</version>
+        </dependency>
+
+
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- 关键：强制使用 release=17 编译，避免 java.lang.Record 报错 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <release>17</release>
+                </configuration>
+            </plugin>
+
+            <!-- Spring Boot 打包插件（保留） -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring.boot.version}</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>

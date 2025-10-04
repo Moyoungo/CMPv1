@@ -1,0 +1,13 @@
+com\cmp\service\CmpScprfServiceApp$ScprfUtil.class
+com\cmp\service\CmpServiceApp$ScCtx.class
+com\cmp\service\CapToken.class
+com\cmp\service\CmpServiceApp$ScprfUtil.class
+com\cmp\service\CmpServiceApp.class
+com\cmp\service\CmpScprfServiceApp$ScprfCover.class
+com\cmp\service\CmpScprfServiceApp$ReqItem.class
+com\cmp\service\CmpServiceApp$ScprfRoots.class
+com\cmp\service\CmpScprfServiceApp$ScCtx.class
+com\cmp\service\CmpServiceApp$ScprfCover.class
+com\cmp\service\CmpScprfServiceApp$ScprfRoots.class
+com\cmp\service\Ed25519Util.class
+com\cmp\service\CmpScprfServiceApp.class

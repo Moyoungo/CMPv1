@@ -1,0 +1,33 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.cmp</groupId>
+  <artifactId>cmp-all-parent</artifactId>
+  <version>0.1.0</version>
+  <packaging>pom</packaging>
+  <name>CMP Monorepo</name>
+  <modules>
+    <module>cmp-shared-core</module>
+    <module>cmp-protocol</module>
+    <module>cmp-crypto</module>
+    <module>cmp-state-engine</module>
+    <module>cmp-index</module>
+    <module>cmp-datasource-agent</module>
+    <module>cmp-cloud-server</module>
+    <module>cmp-client-sdk</module>
+    <module>cmp-service</module>
+    <module>cmp-client-cli</module>
+    <module>cmp-similarity-core</module>
+    <module>cmp-admin-console</module>
+    <module>cmp-tee</module>
+  </modules>
+  <properties>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <jackson.version>2.17.2</jackson.version>
+    <slf4j.version>1.7.36</slf4j.version>
+    <spark.version>2.9.4</spark.version>
+  </properties>
+</project>
